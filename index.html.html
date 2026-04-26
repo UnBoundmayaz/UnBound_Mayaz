@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="UnBound Mayaz — Study vlogs, daily life & self-help content. Documenting the journey, one day at a time.">
+<title>Mayaz — Creator & Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --white:  #ffffff;
+  --off:    #f7f6f4;
+  --off2:   #f0ede9;
+  --ink:    #111110;
+  --ink2:   #2d2c2a;
+  --ink3:   #6b6963;
+  --ink4:   #9e9b96;
+  --line:   #e8e4df;
+  --line2:  #d8d4ce;
+  --red:    #c13a1e;
+  --red2:   #d94820;
+  --max:    1100px;
+  --serif:  'Fraunces', Georgia, serif;
+  --sans:   'Inter', system-ui, sans-serif;
+}
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ── NAV ─────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow .3s;
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.1rem; font-weight: 600; letter-spacing: -.01em;
+}
+.nav-logo em { font-style: italic; color: var(--red); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: .72rem; font-weight: 500; color: var(--ink3);
+  letter-spacing: .08em; text-transform: uppercase; transition: color .2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.nav-yt {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--white); background: var(--red);
+  padding: .48rem 1.1rem; border-radius: 3px; transition: background .2s;
+}
+.nav-yt:hover { background: var(--red2); }
+.nav-toggle {
+  display: none; background: none; border: none;
+  cursor: pointer; padding: 4px; flex-direction: column; gap: 5px;
+}
+.nav-toggle span { display: block; width: 20px; height: 1.5px; background: var(--ink2); transition: all .2s; }
+.nav-mobile {
+  display: none; position: fixed; top: 60px; inset-x: 0; z-index: 99;
+  background: var(--white); border-bottom: 1px solid var(--line);
+  flex-direction: column;
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a {
+  padding: 1rem 2rem; font-size: .85rem; font-weight: 500;
+  color: var(--ink2); border-bottom: 1px solid var(--line);
+  transition: color .2s;
+}
+.nav-mobile a:hover { color: var(--red); }
+
+/* ── HERO ─────────────────────────────────────────── */
+.hero {
+  padding: 9rem 2.5rem 6rem;
+  max-width: var(--max); margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 420px;
+  gap: 6rem; align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: .68rem; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 1.75rem;
+}
+.hero-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--red); }
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 700; line-height: 1.0; letter-spacing: -.03em;
+  color: var(--ink); margin-bottom: 1.5rem;
+}
+.hero-h1 em { font-style: italic; color: var(--red); font-weight: 400; }
+.hero-desc {
+  font-size: 1.05rem; font-weight: 300; color: var(--ink3);
+  line-height: 1.85; max-width: 460px; margin-bottom: 2.75rem;
+}
+.hero-ctas { display: flex; align-items: center; gap: 1.5rem; }
+.cta-main {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .75rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--white); background: var(--ink);
+  padding: .9rem 1.75rem; border-radius: 3px; transition: all .25s;
+}
+.cta-main:hover { background: var(--ink2); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(17,17,16,.15); }
+.cta-sub {
+  font-size: .8rem; font-weight: 400; color: var(--ink3);
+  border-bottom: 1px solid var(--line2); padding-bottom: 1px; transition: all .2s;
+}
+.cta-sub:hover { color: var(--red); border-color: var(--red); }
+
+/* hero visual */
+.hero-visual { position: relative; }
+.hero-video-card {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 8px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(17,17,16,.06), 0 16px 48px rgba(17,17,16,.1);
+}
+.hvc-thumb {
+  aspect-ratio: 16/9; background: var(--off2);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.hvc-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #f0ede9 0%, #e8e4de 100%);
+}
+.hvc-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(17,17,16,.04) 39px, rgba(17,17,16,.04) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(17,17,16,.04) 39px, rgba(17,17,16,.04) 40px);
+}
+.hvc-play {
+  position: relative; z-index: 2;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--red); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 18px rgba(193,58,30,.4);
+  transition: transform .25s, box-shadow .25s;
+}
+.hero-video-card:hover .hvc-play { transform: scale(1.08); }
+.hvc-body { padding: 1.25rem 1.5rem; border-top: 1px solid var(--line); }
+.hvc-label { font-size: .62rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: .35rem; }
+.hvc-title { font-family: var(--serif); font-size: 1rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.hero-stat {
+  position: absolute; bottom: -18px; left: -28px;
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 8px; padding: .9rem 1.25rem;
+  box-shadow: 0 4px 20px rgba(17,17,16,.1);
+  display: flex; align-items: center; gap: .85rem;
+}
+.hs-icon {
+  width: 34px; height: 34px; border-radius: 6px;
+  background: rgba(193,58,30,.07);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--red); flex-shrink: 0;
+}
+.hs-label { font-size: .6rem; font-weight: 500; color: var(--ink4); letter-spacing: .06em; text-transform: uppercase; }
+.hs-val { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--ink); line-height: 1; margin-top: 1px; }
+
+/* ── STATS BAR ─────────────────────────────────────── */
+.stats-bar { background: var(--ink); }
+.stats-inner {
+  max-width: var(--max); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.stat-col {
+  padding: 2.25rem 2rem; text-align: center;
+  border-right: 1px solid rgba(255,255,255,.07);
+}
+.stat-col:last-child { border-right: none; }
+.stat-n {
+  font-family: var(--serif);
+  font-size: 2.2rem; font-weight: 600;
+  color: var(--white); letter-spacing: -.02em; margin-bottom: 4px;
+}
+.stat-l {
+  font-size: .63rem; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+}
+
+/* ── SECTION ───────────────────────────────────────── */
+.sec {
+  max-width: var(--max); margin: 0 auto;
+  padding: 5rem 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.sec-row {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 2.5rem;
+}
+.sec-title {
+  font-family: var(--serif);
+  font-size: 1.6rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink);
+}
+.sec-title em { font-style: italic; font-weight: 400; }
+.sec-action {
+  font-size: .72rem; font-weight: 500; color: var(--ink4);
+  letter-spacing: .04em; transition: color .2s;
+}
+.sec-action:hover { color: var(--red); }
+
+/* ── LATEST VIDEO ──────────────────────────────────── */
+.latest {
+  display: grid; grid-template-columns: 1.3fr 1fr;
+  border: 1px solid var(--line); border-radius: 6px;
+  overflow: hidden; background: var(--white);
+  box-shadow: 0 1px 4px rgba(17,17,16,.05);
+  transition: box-shadow .3s, transform .3s;
+}
+.latest:hover { box-shadow: 0 4px 24px rgba(17,17,16,.1); transform: translateY(-2px); }
+.lv-thumb {
+  aspect-ratio: 16/9; background: var(--off2);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.lv-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #eeebe6 0%, #e5e1da 100%);
+}
+.lv-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(17,17,16,.04) 39px, rgba(17,17,16,.04) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(17,17,16,.04) 39px, rgba(17,17,16,.04) 40px);
+}
+.lv-play {
+  position: relative; z-index: 2;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--red); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 18px rgba(193,58,30,.4);
+  transition: transform .25s;
+}
+.latest:hover .lv-play { transform: scale(1.08); }
+.lv-body {
+  padding: 2.5rem;
+  display: flex; flex-direction: column; justify-content: center; gap: 1rem;
+}
+.lv-label { font-size: .63rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.lv-title {
+  font-family: var(--serif);
+  font-size: 1.4rem; font-weight: 600; line-height: 1.25;
+  color: var(--ink); letter-spacing: -.015em;
+}
+.lv-desc { font-size: .88rem; color: var(--ink3); line-height: 1.75; font-weight: 300; }
+.lv-meta {
+  font-size: .7rem; color: var(--ink4);
+  padding-top: .9rem; border-top: 1px solid var(--line);
+  display: flex; gap: .6rem; align-items: center;
+}
+.lv-sep { color: var(--line2); }
+
+/* ── MOST WATCHED ──────────────────────────────────── */
+.mw {
+  display: grid; grid-template-columns: 1fr 1.4fr;
+  border: 1px solid var(--line); border-radius: 6px;
+  overflow: hidden; background: var(--white);
+  box-shadow: 0 1px 4px rgba(17,17,16,.05);
+  transition: box-shadow .3s, transform .3s;
+}
+.mw:hover { box-shadow: 0 4px 24px rgba(17,17,16,.1); transform: translateY(-2px); }
+.mw-thumb {
+  background: var(--ink); min-height: 260px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.mw-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #181714 0%, #252320 100%);
+}
+.mw-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.02) 39px, rgba(255,255,255,.02) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,.02) 39px, rgba(255,255,255,.02) 40px);
+}
+.mw-badge {
+  position: absolute; top: 1.25rem; left: 1.25rem; z-index: 3;
+  font-size: .6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.15);
+  padding: 4px 10px; border-radius: 2px;
+}
+.mw-play {
+  position: relative; z-index: 2;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.2);
+  display: flex; align-items: center; justify-content: center; color: var(--white);
+  transition: all .25s;
+}
+.mw:hover .mw-play { background: var(--red); border-color: var(--red); box-shadow: 0 4px 20px rgba(193,58,30,.5); }
+.mw-body { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
+
+/* ── VIDEO GRID ────────────────────────────────────── */
+.vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.vcard {
+  border: 1px solid var(--line); border-radius: 6px;
+  overflow: hidden; background: var(--white);
+  box-shadow: 0 1px 3px rgba(17,17,16,.04);
+  transition: all .25s;
+}
+.vcard:hover { box-shadow: 0 4px 20px rgba(17,17,16,.1); transform: translateY(-3px); }
+.vc-thumb {
+  aspect-ratio: 16/9; background: var(--off2);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.vc-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #f0ede8 0%, #e8e3dc 100%);
+}
+.vc-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(17,17,16,.04) 39px, rgba(17,17,16,.04) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(17,17,16,.04) 39px, rgba(17,17,16,.04) 40px);
+}
+.vc-play {
+  position: relative; z-index: 2;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(17,17,16,.08); border: 1px solid rgba(17,17,16,.12);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink); opacity: 0; transition: opacity .2s;
+}
+.vcard:hover .vc-play { opacity: 1; }
+.vc-body { padding: 1rem 1.1rem 1.25rem; }
+.vc-title { font-size: .9rem; font-weight: 500; line-height: 1.4; color: var(--ink); margin-bottom: .35rem; }
+.vc-meta { font-size: .7rem; color: var(--ink4); }
+
+/* ── ARTICLES ──────────────────────────────────────── */
+.articles-lead { font-size: .95rem; color: var(--ink3); font-weight: 300; line-height: 1.8; max-width: 500px; margin-bottom: 2rem; }
+.articles-table { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.article-item {
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 2rem; align-items: center;
+  padding: 1.75rem 2rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--white); transition: background .2s;
+}
+.article-item:last-child { border-bottom: none; }
+.article-item:hover { background: var(--off); }
+.article-item.draft { opacity: .4; pointer-events: none; }
+.ai-top { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; flex-wrap: wrap; }
+.ai-cat { font-size: .63rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.ai-dot { color: var(--line2); font-size: .45rem; }
+.ai-date { font-size: .68rem; color: var(--ink4); }
+.ai-read { font-size: .68rem; color: var(--ink4); }
+.ai-title {
+  font-family: var(--serif);
+  font-size: 1.05rem; font-weight: 600; line-height: 1.3;
+  color: var(--ink); margin-bottom: .35rem; letter-spacing: -.01em;
+}
+.ai-excerpt { font-size: .84rem; color: var(--ink3); line-height: 1.7; font-weight: 300; }
+.ai-arrow { color: var(--ink4); font-size: 1rem; transition: color .2s, transform .2s; flex-shrink: 0; }
+.article-item:hover .ai-arrow { color: var(--red); transform: translateX(4px); }
+.draft-note {
+  font-size: .6rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink4); padding: 2px 8px; border: 1px solid var(--line); border-radius: 2px;
+}
+
+/* ── COURSES ───────────────────────────────────────── */
+.courses-lead { font-size: .95rem; color: var(--ink3); font-weight: 300; line-height: 1.8; max-width: 500px; margin-bottom: 2rem; }
+.courses-table {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+}
+.course-row {
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 3rem; align-items: center;
+  padding: 2.25rem 2.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--white); transition: background .2s;
+}
+.course-row:last-child { border-bottom: none; }
+.course-row:hover { background: var(--off); }
+.cr-num {
+  font-family: var(--serif); font-size: 2.5rem; font-weight: 600;
+  color: var(--line); letter-spacing: -.04em; line-height: 1; margin-bottom: .4rem;
+}
+.cr-label { font-size: .63rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: .35rem; }
+.cr-title {
+  font-family: var(--serif);
+  font-size: 1.2rem; font-weight: 600; line-height: 1.25;
+  color: var(--ink); margin-bottom: .5rem; letter-spacing: -.015em;
+}
+.cr-desc { font-size: .86rem; color: var(--ink3); line-height: 1.7; font-weight: 300; max-width: 540px; }
+.cr-right { display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; flex-shrink: 0; min-width: 140px; }
+.cr-detail { font-size: .7rem; color: var(--ink4); text-align: right; white-space: nowrap; }
+.cr-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: .7rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+  padding: .65rem 1.3rem; border-radius: 3px; transition: all .2s; white-space: nowrap;
+}
+.cr-fill { background: var(--ink); color: var(--white); }
+.cr-fill:hover { background: var(--ink2); box-shadow: 0 4px 14px rgba(17,17,16,.2); }
+.cr-line { border: 1.5px solid var(--line2); color: var(--ink2); }
+.cr-line:hover { border-color: var(--ink); }
+
+/* ── ABOUT ─────────────────────────────────────────── */
+.about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+.ab-eyebrow {
+  font-size: .65rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--red); display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem;
+}
+.ab-eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--red); }
+.ab-h2 {
+  font-family: var(--serif); font-size: 2rem; font-weight: 600;
+  letter-spacing: -.025em; line-height: 1.15; color: var(--ink); margin-bottom: 1.5rem;
+}
+.ab-h2 em { font-style: italic; font-weight: 400; color: var(--red); }
+.ab-p { font-size: .92rem; color: var(--ink3); font-weight: 300; line-height: 1.85; margin-bottom: 1rem; }
+.ab-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.75rem; }
+.ab-topic {
+  font-size: .7rem; font-weight: 500; color: var(--ink3);
+  padding: .4rem .9rem; border: 1px solid var(--line); border-radius: 2px;
+  transition: all .2s;
+}
+.ab-topic:hover { color: var(--ink); border-color: var(--line2); background: var(--off); }
+.ab-right { display: flex; flex-direction: column; gap: 2.5rem; }
+.ab-quote {
+  padding: 2rem 2.5rem;
+  border-left: 3px solid var(--red); background: var(--off);
+}
+.ab-quote-arabic {
+  font-size: 1.4rem; line-height: 1.8; color: var(--ink2);
+  text-align: right; direction: rtl; margin-bottom: .75rem;
+  font-weight: 500;
+}
+.ab-quote-ref {
+  font-size: .72rem; color: var(--ink4); margin-top: .6rem;
+  font-weight: 500; letter-spacing: .04em;
+}
+.ab-quote-text {
+  font-family: var(--serif); font-size: 1.15rem; font-weight: 400;
+  font-style: italic; line-height: 1.65; color: var(--ink2);
+}
+.ab-facts { display: flex; flex-direction: column; }
+.ab-fact {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+}
+.ab-fact:first-child { border-top: 1px solid var(--line); }
+.ab-fact-k { font-size: .78rem; color: var(--ink4); font-weight: 400; }
+.ab-fact-v { font-size: .85rem; color: var(--ink); font-weight: 600; }
+.ab-fact-v.live { color: #16a34a; display: flex; align-items: center; gap: 6px; }
+.ab-fact-v.live::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: #16a34a; animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* ── CONTACT ───────────────────────────────────────── */
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+.ct-h2 {
+  font-family: var(--serif); font-size: 2.4rem; font-weight: 600;
+  letter-spacing: -.03em; line-height: 1.1; color: var(--ink); margin-bottom: 1rem;
+}
+.ct-h2 em { font-style: italic; font-weight: 400; color: var(--red); }
+.ct-p { font-size: .92rem; color: var(--ink3); font-weight: 300; line-height: 1.8; margin-bottom: 2rem; }
+.ct-open { display: flex; flex-direction: column; }
+.ct-open-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: .85rem 0; border-bottom: 1px solid var(--line);
+  font-size: .88rem; color: var(--ink2); font-weight: 400;
+}
+.ct-open-item:first-child { border-top: 1px solid var(--line); }
+.ct-open-item::before { content: ''; width: 3px; height: 3px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+.ct-card {
+  padding: 2.5rem; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--white); box-shadow: 0 1px 4px rgba(17,17,16,.05);
+}
+.ct-label { font-size: .63rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink4); margin-bottom: .5rem; }
+.ct-email-link {
+  font-family: var(--serif); font-size: 1.15rem; font-weight: 600;
+  color: var(--ink); display: block; margin-bottom: .35rem;
+  letter-spacing: -.01em; transition: color .2s;
+}
+.ct-email-link:hover { color: var(--red); }
+.ct-resp { font-size: .8rem; color: var(--ink4); margin-bottom: 2rem; }
+.ct-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .72rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--white); background: var(--red);
+  padding: .85rem 1.6rem; border-radius: 3px; transition: all .2s;
+}
+.ct-btn:hover { background: var(--red2); box-shadow: 0 4px 16px rgba(193,58,30,.3); }
+
+/* ── SUBSCRIBE ─────────────────────────────────────── */
+.sub-block {
+  background: var(--ink); border-radius: 6px; padding: 5rem 4rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+}
+.sub-h2 {
+  font-family: var(--serif); font-size: 2rem; font-weight: 600;
+  letter-spacing: -.025em; line-height: 1.15; color: var(--white); margin-bottom: .75rem;
+}
+.sub-h2 em { font-style: italic; font-weight: 400; color: rgba(255,255,255,.45); }
+.sub-desc { font-size: .9rem; color: rgba(255,255,255,.4); font-weight: 300; line-height: 1.7; }
+.sub-form { display: flex; flex-direction: column; gap: .75rem; }
+.sub-input {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 3px; color: var(--white); font-family: inherit;
+  font-size: .9rem; padding: .85rem 1.1rem; outline: none; transition: border-color .2s;
+}
+.sub-input::placeholder { color: rgba(255,255,255,.22); }
+.sub-input:focus { border-color: rgba(255,255,255,.3); }
+.sub-btn {
+  background: var(--white); color: var(--ink); border: none;
+  font-family: inherit; font-weight: 600; font-size: .72rem;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: .85rem; border-radius: 3px; cursor: pointer; transition: all .2s;
+}
+.sub-btn:hover { background: var(--off); }
+.sub-note { font-size: .65rem; color: rgba(255,255,255,.22); letter-spacing: .03em; }
+
+/* ── FOOTER ────────────────────────────────────────── */
+footer { background: var(--off); border-top: 1px solid var(--line); }
+.foot-inner {
+  max-width: var(--max); margin: 0 auto; padding: 3.5rem 2.5rem;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+}
+.foot-logo {
+  font-family: var(--serif); font-size: 1.15rem; font-weight: 600;
+  color: var(--ink); margin-bottom: .6rem;
+}
+.foot-logo em { font-style: italic; color: var(--red); }
+.foot-tagline { font-size: .82rem; color: var(--ink4); line-height: 1.65; margin-bottom: 1.25rem; font-weight: 300; }
+.foot-socials { display: flex; gap: .5rem; }
+.soc {
+  width: 34px; height: 34px; border-radius: 4px;
+  border: 1px solid var(--line); background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink3); transition: all .2s;
+}
+.soc:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.foot-col-h { font-size: .63rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink4); margin-bottom: 1rem; }
+.foot-col a { display: block; font-size: .82rem; color: var(--ink3); margin-bottom: .55rem; transition: color .2s; }
+.foot-col a:hover { color: var(--red); }
+.foot-bottom {
+  max-width: var(--max); margin: 0 auto;
+  padding: 1.25rem 2.5rem; border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.foot-copy { font-size: .7rem; color: var(--ink4); }
+
+/* ── REVEAL ANIMATION ──────────────────────────────── */
+
+/* ── BOLD & DYNAMIC ANIMATIONS ────────────────────── */
+@keyframes snapUp {
+  0%   { opacity: 0; transform: translateY(40px) scaleY(0.95); }
+  60%  { opacity: 1; transform: translateY(-4px) scaleY(1.01); }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+@keyframes snapLeft {
+  0%   { opacity: 0; transform: translateX(-32px); }
+  60%  { opacity: 1; transform: translateX(4px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes snapRight {
+  0%   { opacity: 0; transform: translateX(32px); }
+  60%  { opacity: 1; transform: translateX(-4px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.85); }
+  65%  { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes slideBar {
+  0%   { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* hero entrance — fast staggered snaps */
+.hero-eyebrow    { animation: snapLeft  .45s .05s cubic-bezier(.2,.8,.3,1) both; }
+.hero-h1         { animation: snapUp    .5s  .15s cubic-bezier(.2,.8,.3,1) both; }
+.hero-desc       { animation: snapUp    .45s .28s cubic-bezier(.2,.8,.3,1) both; }
+.hero-ctas       { animation: snapUp    .4s  .38s cubic-bezier(.2,.8,.3,1) both; }
+.hero-video-card { animation: snapRight .5s  .2s  cubic-bezier(.2,.8,.3,1) both,
+                               cardFloat 6s  0.7s ease-in-out infinite; }
+.hero-stat       { animation: popIn     .4s  .5s  cubic-bezier(.2,.8,.3,1) both; }
+
+/* stats bar */
+.stat-col:nth-child(1) { animation: snapUp .35s .55s cubic-bezier(.2,.8,.3,1) both; }
+.stat-col:nth-child(2) { animation: snapUp .35s .62s cubic-bezier(.2,.8,.3,1) both; }
+.stat-col:nth-child(3) { animation: snapUp .35s .69s cubic-bezier(.2,.8,.3,1) both; }
+.stat-col:nth-child(4) { animation: snapUp .35s .76s cubic-bezier(.2,.8,.3,1) both; }
+
+/* scroll reveal — snappy */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .45s cubic-bezier(.2,.8,.3,1),
+              transform .45s cubic-bezier(.2,.8,.3,1);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* stagger children on reveal */
+.reveal.in .vcard:nth-child(1) { animation: popIn .3s .0s  cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .vcard:nth-child(2) { animation: popIn .3s .08s cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .vcard:nth-child(3) { animation: popIn .3s .16s cubic-bezier(.2,.8,.3,1) both; }
+
+.reveal.in .article-item:nth-child(1) { animation: snapLeft .3s .0s  cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .article-item:nth-child(2) { animation: snapLeft .3s .07s cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .article-item:nth-child(3) { animation: snapLeft .3s .14s cubic-bezier(.2,.8,.3,1) both; }
+
+.reveal.in .course-row:nth-child(1) { animation: snapLeft .3s .0s  cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .course-row:nth-child(2) { animation: snapLeft .3s .07s cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .course-row:nth-child(3) { animation: snapLeft .3s .14s cubic-bezier(.2,.8,.3,1) both; }
+
+.reveal.in .quran-card:nth-child(1) { animation: popIn .28s .0s  cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .quran-card:nth-child(2) { animation: popIn .28s .06s cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .quran-card:nth-child(3) { animation: popIn .28s .12s cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .quran-card:nth-child(4) { animation: popIn .28s .18s cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .quran-card:nth-child(5) { animation: popIn .28s .24s cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .quran-card:nth-child(6) { animation: popIn .28s .30s cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .quran-card:nth-child(7) { animation: popIn .28s .36s cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .quran-card:nth-child(8) { animation: popIn .28s .42s cubic-bezier(.2,.8,.3,1) both; }
+.reveal.in .quran-card:nth-child(9) { animation: popIn .28s .48s cubic-bezier(.2,.8,.3,1) both; }
+
+/* nav hover underline snap */
+.nav-links a { position: relative; }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1.5px; background: var(--red);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform .2s cubic-bezier(.2,.8,.3,1);
+}
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* button press feel */
+.cta-main:active   { transform: scale(0.97); }
+.nav-yt:active     { transform: scale(0.97); }
+.cr-cta:active     { transform: scale(0.97); }
+.ct-btn:active     { transform: scale(0.97); }
+
+/* smooth card hovers */
+.latest, .mw, .vcard, .quran-card, .ct-card, .hero-video-card { will-change: transform; }
+
+/* page load */
+body { animation: snapUp .3s cubic-bezier(.2,.8,.3,1) both; }
+.4s ease both; }
+
+
+/* ── RESPONSIVE ────────────────────────────────────── */
+@media (max-width: 960px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links, .nav-yt { display: none; }
+  .nav-toggle { display: flex; }
+  .hero { grid-template-columns: 1fr; gap: 2rem; padding: 7rem 1.5rem 4rem; }
+  .hero-visual { display: none; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .sec { padding: 4rem 1.5rem; }
+  .latest, .mw { grid-template-columns: 1fr; }
+  .mw-thumb { min-height: 200px; }
+  .vgrid { grid-template-columns: repeat(2, 1fr); }
+  .about-layout, .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .sub-block { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 2rem; }
+  .foot-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .course-row { grid-template-columns: 1fr; gap: 1.25rem; }
+  .cr-right { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 560px) {
+  .hero-h1 { font-size: 2.6rem; }
+  .vgrid { grid-template-columns: 1fr; }
+  .foot-inner { grid-template-columns: 1fr; }
+  .stat-n { font-size: 1.75rem; }
+  .article-item { padding: 1.25rem; gap: 1rem; }
+  .article-item { grid-template-columns: 1fr; }
+  .ai-arrow { display: none; }
+}
+
+/* ── QURAN QUOTES ──────────────────────────────────── */
+.quran-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.quran-card {
+  background: var(--off);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2rem;
+  display: flex; flex-direction: column; gap: .85rem;
+  transition: box-shadow .25s, transform .25s;
+}
+.quran-card--featured {
+  grid-column: span 3;
+  background: var(--white);
+  border-color: var(--line2);
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  gap: 2rem;
+  align-items: center;
+  padding: 2.5rem;
+}
+.quran-card--featured .qc-arabic {
+  font-size: 1.5rem;
+  border-bottom: none;
+  border-right: 2px solid var(--line);
+  padding-bottom: 0;
+  padding-right: 2rem;
+  text-align: right;
+}
+.quran-card--featured .qc-text { font-size: 1rem; }
+.quran-card--featured .qc-ref { margin-top: 0; }
+.quran-card:hover { box-shadow: 0 4px 20px rgba(17,17,16,.08); transform: translateY(-2px); }
+.quran-card--featured:hover { transform: none; box-shadow: 0 2px 12px rgba(17,17,16,.06); }
+.qc-arabic {
+  font-size: 1.25rem; line-height: 2;
+  color: var(--ink); text-align: right; direction: rtl;
+  font-weight: 500; border-bottom: 1px solid var(--line); padding-bottom: .75rem;
+}
+.qc-text {
+  font-family: var(--serif); font-size: .95rem; font-style: italic;
+  font-weight: 400; color: var(--ink2); line-height: 1.7;
+}
+.qc-ref {
+  font-size: .63rem; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--red); margin-top: auto;
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .quran-grid { grid-template-columns: 1fr 1fr; }
+  .quran-card--featured { grid-column: span 2; grid-template-columns: 1fr; gap: 1rem; }
+  .quran-card--featured .qc-arabic { border-right: none; border-bottom: 1px solid var(--line); padding-right: 0; padding-bottom: .75rem; }
+}
+@media (max-width: 560px) {
+  .quran-grid { grid-template-columns: 1fr; }
+  .quran-card--featured { grid-column: span 1; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo"><em>Un</em>Bound Mayaz</div>
+  <ul class="nav-links">
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#articles">Articles</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://youtube.com/@mayaz-28?si=M_0FqiKjEcY5svMb" class="nav-yt" target="_blank" rel="noopener">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+      Subscribe
+    </a>
+    <button class="nav-toggle" id="navBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="#videos"   onclick="cm()">Videos</a>
+  <a href="#articles" onclick="cm()">Articles</a>
+  <a href="#courses"  onclick="cm()">Courses</a>
+  <a href="#about"    onclick="cm()">About</a>
+  <a href="#contact"  onclick="cm()">Contact</a>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div>
+    <div class="hero-eyebrow" id="hero-eyebrow">Creator · Storyteller · Thinker</div>
+    <h1 class="hero-h1">Documenting<br>the <em>Journey.</em></h1>
+    <p class="hero-desc">Study vlogs, daily life & self-help content. Just a person figuring things out — and documenting every step of the way.</p>
+    <div class="hero-ctas">
+      <a href="https://youtube.com/@mayaz-28?si=M_0FqiKjEcY5svMb" class="cta-main" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+        Watch on YouTube
+      </a>
+      <a href="#videos" class="cta-sub">Latest video ↓</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div style="position:relative;padding-bottom:22px">
+      <a class="hero-video-card" id="hero-card" href="#" target="_blank" rel="noopener">
+        <div class="hvc-thumb" id="hero-thumb">
+          <div class="hvc-bg"></div>
+          <div class="hvc-play">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="hvc-body">
+          <div class="hvc-label">Latest Video</div>
+          <div class="hvc-title" id="hero-vid-title">Add your latest video title</div>
+        </div>
+      </a>
+      <div class="hero-stat">
+        <div class="hs-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        </div>
+        <div>
+          <div class="hs-label">Subscribers</div>
+          <div class="hs-val" id="hero-subs">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner" id="stats-row"></div>
+</div>
+
+<!-- LATEST VIDEO -->
+<section id="videos" class="sec reveal">
+  <div class="sec-row">
+    <div class="sec-title">Latest <em>Video</em></div>
+    <a href="https://youtube.com/@mayaz-28?si=M_0FqiKjEcY5svMb" class="sec-action" target="_blank" rel="noopener">All videos →</a>
+  </div>
+  <a class="latest" id="lv-card" href="#" target="_blank" rel="noopener">
+    <div class="lv-thumb" id="lv-thumb">
+      <div class="lv-bg"></div>
+      <div class="lv-play">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+    <div class="lv-body">
+      <div class="lv-label" id="lv-cat"></div>
+      <div class="lv-title" id="lv-title"></div>
+      <div class="lv-desc"  id="lv-desc"></div>
+      <div class="lv-meta">
+        <span id="lv-ago"></span><span class="lv-sep">·</span><span id="lv-cat2"></span>
+      </div>
+    </div>
+  </a>
+</section>
+
+<!-- MOST WATCHED -->
+<section class="sec reveal">
+  <div class="sec-row">
+    <div class="sec-title">Most <em>Watched</em></div>
+    <a href="https://youtube.com/@mayaz-28?si=M_0FqiKjEcY5svMb" class="sec-action" target="_blank" rel="noopener">All videos →</a>
+  </div>
+  <a class="mw" id="mw-card" href="#" target="_blank" rel="noopener">
+    <div class="mw-thumb" id="mw-thumb">
+      <div class="mw-bg"></div>
+      <div class="mw-badge">Most Watched</div>
+      <div class="mw-play">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+    <div class="mw-body">
+      <div class="lv-label" id="mw-cat"></div>
+      <div class="lv-title" id="mw-title"></div>
+      <div class="lv-desc"  id="mw-desc"></div>
+      <div class="lv-meta">
+        <span id="mw-views"></span><span class="lv-sep">·</span><span id="mw-cat2"></span>
+      </div>
+    </div>
+  </a>
+</section>
+
+<!-- RECENT VIDEOS -->
+<section class="sec reveal">
+  <div class="sec-row">
+    <div class="sec-title">Recent <em>Videos</em></div>
+    <a href="https://youtube.com/@mayaz-28?si=M_0FqiKjEcY5svMb" class="sec-action" target="_blank" rel="noopener">See all →</a>
+  </div>
+  <div class="vgrid" id="vgrid"></div>
+</section>
+
+<!-- ARTICLES -->
+<section id="articles" class="sec reveal">
+  <div class="sec-row">
+    <div class="sec-title">Articles</div>
+    <a href="#" class="sec-action">All articles →</a>
+  </div>
+  <p class="articles-lead">Longer thoughts, written slowly. Read when you have a minute to actually think.</p>
+  <div class="articles-table" id="articles-list"></div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="sec reveal">
+  <div class="sec-row">
+    <div class="sec-title">Courses</div>
+    <a href="#" class="sec-action">All courses →</a>
+  </div>
+  <p class="courses-lead">Everything I've learned, structured into courses you can actually use.</p>
+  <div class="courses-table" id="courses-list"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec reveal">
+  <div class="sec-row"><div class="sec-title">About</div></div>
+  <div class="about-layout">
+    <div>
+      <div class="ab-eyebrow">The Creator</div>
+      <h2 class="ab-h2">Creating with<br><em>intention.</em></h2>
+      <p class="ab-p">UnBound Mayaz is where I document real life — the daily routines, creative process, personal growth and the small moments that actually shape who you become.</p>
+      <p class="ab-p">I create content that is honest, thoughtful and useful. No performance, no highlight reel — just the real thing, filmed and shared.</p>
+      <div class="ab-topics">
+        <span class="ab-topic">Vlogs</span>
+        <span class="ab-topic">Self-Help</span>
+        <span class="ab-topic">Storytelling</span>
+        <span class="ab-topic">Productivity</span>
+        <span class="ab-topic">Personal Growth</span>
+        <span class="ab-topic">Creative Work</span>
+      </div>
+    </div>
+    <div class="ab-right">
+      <div class="ab-quote">
+        <div class="ab-quote-arabic">وَقُل رَّبِّ زِدۡنِي عِلۡمًا</div>
+        <div class="ab-quote-text">"My Lord, increase me in knowledge."</div>
+        <div class="ab-quote-ref">— Surah Ta-Ha, 20:114</div>
+      </div>
+      <div class="ab-facts">
+        <div class="ab-fact"><span class="ab-fact-k">Channel</span><span class="ab-fact-v">UnBound Mayaz</span></div>
+        <div class="ab-fact"><span class="ab-fact-k">Upload Schedule</span><span class="ab-fact-v">Every Week</span></div>
+        <div class="ab-fact"><span class="ab-fact-k">Email</span><span class="ab-fact-v">collab.mayaz@gmail.com</span></div>
+        <div class="ab-fact"><span class="ab-fact-k">Status</span><span class="ab-fact-v live">Publishing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec reveal">
+  <div class="sec-row"><div class="sec-title">Inquiries <em>&</em> PR</div></div>
+  <div class="contact-layout">
+    <div>
+      <h2 class="ct-h2">Let's work<br><em>together.</em></h2>
+      <p class="ct-p">For collaborations, brand deals, speaking engagements, or press — reach out. I read every message and respond to every serious inquiry within 48 hours.</p>
+      <div class="ct-open">
+        <div class="ct-open-item">Brand Collaborations</div>
+        <div class="ct-open-item">Sponsorships</div>
+        <div class="ct-open-item">PR &amp; Press</div>
+        <div class="ct-open-item">Speaking Engagements</div>
+        <div class="ct-open-item">Consulting</div>
+      </div>
+    </div>
+    <div class="ct-card">
+      <div class="ct-label">Email</div>
+      <a class="ct-email-link" href="mailto:collab.mayaz@gmail.com">collab.mayaz@gmail.com</a>
+      <div class="ct-resp">Response within 48 hours on business days.</div>
+      <a class="ct-btn" href="mailto:collab.mayaz@gmail.com?subject=Collaboration%20Inquiry%20%7C%20UnBound%20Mayaz">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Send a Message
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="sec reveal">
+  <div class="sub-block">
+    <div>
+      <h2 class="sub-h2">Stay in<br><em>the loop.</em></h2>
+      <p class="sub-desc">New content regularly. Drop your email and never miss an upload.</p>
+    </div>
+    <div>
+      <div class="sub-form">
+        <input class="sub-input" type="email" id="subInput" placeholder="your@email.com" aria-label="Email"/>
+        <button class="sub-btn" onclick="handleSub()">Notify Me</button>
+      </div>
+      <p class="sub-note" style="margin-top:.6rem">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- QURAN QUOTES -->
+<section class="sec reveal">
+  <div class="sec-row">
+    <div class="sec-title">Words to <em>Live By</em></div>
+  </div>
+  <p style="font-size:.92rem;color:var(--ink3);font-weight:300;line-height:1.8;max-width:520px;margin-bottom:2rem">Ayat from the Quran that keep me grounded — as a student, as a creator, as a person.</p>
+  <div class="quran-grid">
+
+    <div class="quran-card quran-card--featured">
+      <div class="qc-arabic">ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةٞ وَلَا نَوۡمٞ</div>
+      <div class="qc-text">"Allah — there is no deity except Him, the Ever-Living, the Sustainer of existence. Neither drowsiness overtakes Him nor sleep."</div>
+      <div class="qc-ref">Ayat Al-Kursi · Surah Al-Baqarah, 2:255</div>
+    </div>
+
+    <div class="quran-card quran-card--featured">
+      <div class="qc-arabic">وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌۖ أُجِيبُ دَعۡوَةَ ٱلدَّاعِ إِذَا دَعَانِ</div>
+      <div class="qc-text">"And when My servants ask you about Me — indeed I am near. I respond to the call of the one who calls, when he calls upon Me."</div>
+      <div class="qc-ref">Surah Al-Baqarah, 2:186</div>
+    </div>
+
+    <div class="quran-card">
+      <div class="qc-arabic">فَإِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا ۝ إِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرٗا</div>
+      <div class="qc-text">"For indeed, with every hardship comes ease. Indeed, with every hardship comes ease."</div>
+      <div class="qc-ref">Surah Ash-Sharh, 94:5–6</div>
+    </div>
+
+    <div class="quran-card">
+      <div class="qc-arabic">وَأَن لَّيۡسَ لِلۡإِنسَٰنِ إِلَّا مَا سَعَىٰ</div>
+      <div class="qc-text">"And that there is not for man except that for which he strives."</div>
+      <div class="qc-ref">Surah An-Najm, 53:39</div>
+    </div>
+
+    <div class="quran-card">
+      <div class="qc-arabic">وَلَا تَهِنُواْ وَلَا تَحۡزَنُواْ وَأَنتُمُ ٱلۡأَعۡلَوۡنَ إِن كُنتُم مُّؤۡمِنِينَ</div>
+      <div class="qc-text">"Do not weaken and do not grieve, for you will be superior if you are true believers."</div>
+      <div class="qc-ref">Surah Al-Imran, 3:139</div>
+    </div>
+
+    <div class="quran-card">
+      <div class="qc-arabic">إِنَّ ٱللَّهَ لَا يُغَيِّرُ مَا بِقَوۡمٍ حَتَّىٰ يُغَيِّرُواْ مَا بِأَنفُسِهِمۡ</div>
+      <div class="qc-text">"Indeed, Allah will not change the condition of a people until they change what is in themselves."</div>
+      <div class="qc-ref">Surah Ar-Ra'd, 13:11</div>
+    </div>
+
+    <div class="quran-card">
+      <div class="qc-arabic">حَسۡبُنَا ٱللَّهُ وَنِعۡمَ ٱلۡوَكِيلُ</div>
+      <div class="qc-text">"Sufficient for us is Allah, and He is the best Trustee of affairs."</div>
+      <div class="qc-ref">Surah Al-Imran, 3:173</div>
+    </div>
+
+    <div class="quran-card">
+      <div class="qc-arabic">وَهُوَ مَعَكُمۡ أَيۡنَ مَا كُنتُمۡۚ</div>
+      <div class="qc-text">"And He is with you wherever you are."</div>
+      <div class="qc-ref">Surah Al-Hadid, 57:4</div>
+    </div>
+
+    <div class="quran-card">
+      <div class="qc-arabic">رَبِّ زِدۡنِي عِلۡمٗا</div>
+      <div class="qc-text">"My Lord, increase me in knowledge."</div>
+      <div class="qc-ref">Surah Ta-Ha, 20:114</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div class="foot-logo"><em>Un</em>Bound Mayaz</div>
+      <div class="foot-tagline">Study vlogs, daily life &<br>self-help content.</div>
+      <div class="foot-socials">
+        <!-- YouTube -->
+        <a class="soc" href="https://youtube.com/@mayaz-28?si=M_0FqiKjEcY5svMb" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+        </a>
+        <!-- X / Twitter -->
+        <a class="soc" href="https://x.com/MayazMehra8395" target="_blank" rel="noopener" aria-label="X / Twitter">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <!-- Email -->
+        <a class="soc" href="mailto:collab.mayaz@gmail.com" aria-label="Email">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <div class="foot-col-h">Content</div>
+      <a href="#videos">Videos</a>
+      <a href="#articles">Articles</a>
+      <a href="#courses">Courses</a>
+    </div>
+    <div class="foot-col">
+      <div class="foot-col-h">Channel</div>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://youtube.com/@mayaz-28" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <div class="foot-col">
+      <div class="foot-col-h">Connect</div>
+      <a href="https://youtube.com/@mayaz-28" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/MayazMehra8395" target="_blank" rel="noopener">X (Twitter)</a>
+      <a href="mailto:collab.mayaz@gmail.com">Email</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span class="foot-copy">© 2026 UnBound Mayaz. All rights reserved.</span>
+    <span class="foot-copy">Built with purpose.</span>
+  </div>
+</footer>
+
+<script>
+// ╔══════════════════════════════════════════════════════════════╗
+// ║           UNBOUND MAYAZ — EASY EDIT CONFIG                  ║
+// ║  Only change things inside this CONFIG block.               ║
+// ║  Everything else on the site updates automatically.         ║
+// ╠══════════════════════════════════════════════════════════════╣
+// ║  HOW TO UPDATE:                                             ║
+// ║  1. Latest video  → change latestVideo { }                  ║
+// ║  2. Most watched  → change mostWatched { }                  ║
+// ║  3. Recent videos → change recentVideos [ ]                 ║
+// ║  4. Articles      → change articles [ ]                     ║
+// ║  5. Courses       → change courses [ ]                      ║
+// ║  6. Stats         → change stats { }                        ║
+// ║                                                             ║
+// ║  YouTube ID = last part of youtube.com/watch?v=XXXXX        ║
+// ║  e.g. youtube.com/watch?v=dQw4w9WgXcQ → ID is dQw4w9WgXcQ  ║
+// ╚══════════════════════════════════════════════════════════════╝
+
+const CONFIG = {
+  stats: { subscribers:"—", videos:"—", views:"—", schedule:"Weekly" },
+
+  latestVideo: {
+    title:       "Add Your Latest Video Title Here",
+    description: "Write a short description of your latest video — what it covers and why people should watch it.",
+    url:         "https://youtube.com/watch?v=YOUR_VIDEO_ID",
+    category:    "Life & Mindset",
+    uploadedAgo: "Just uploaded",
+    youtubeId:   "", // paste YouTube video ID here for auto thumbnail
+  },
+
+  mostWatched: {
+    title:       "Add Your Most Watched Video Title Here",
+    description: "Describe why this video resonated so strongly — the insight or story that made it blow up.",
+    url:         "https://youtube.com/watch?v=YOUR_VIDEO_ID",
+    views:       "—",
+    category:    "Life & Mindset",
+    youtubeId:   "",
+  },
+
+  recentVideos: [
+    { title:"Video Title Here", views:"—", url:"#", youtubeId:"" },
+    { title:"Video Title Here", views:"—", url:"#", youtubeId:"" },
+    { title:"Video Title Here", views:"—", url:"#", youtubeId:"" },
+  ],
+
+  articles: [
+    { title:"Article Title Here", excerpt:"Short 1–2 sentence summary of what this article is about.", category:"Mindset",     date:"April 2026", readTime:"5 min read", url:"#", status:"published" },
+    { title:"Article Title Here", excerpt:"Short 1–2 sentence summary of what this article is about.", category:"Life Advice", date:"March 2026", readTime:"4 min read", url:"#", status:"published" },
+    { title:"Article Title Here", excerpt:"Short 1–2 sentence summary of what this article is about.", category:"Habits",      date:"March 2026", readTime:"6 min read", url:"#", status:"draft"     },
+  ],
+
+  courses: [
+    { num:"01", title:"Your Featured Course Title", desc:"Add your flagship course description here. What will students learn and how will it change them?",         lessons:"—", students:"—",  label:"Flagship",    status:"available"   },
+    { num:"02", title:"Course Title",               desc:"Short description of what this course covers and the value it gives to the student.",                      lessons:"—", students:null, label:"Mindset",     status:"available"   },
+    { num:"03", title:"Course Title",               desc:"Short description of this upcoming course. Build anticipation for what's coming.",                         lessons:"—", students:null, label:"Coming Soon", status:"coming-soon" },
+  ],
+};
+// ═══════════════════════════════════════════════════════════════
+// END OF CONFIG — do not edit below this line
+// ═══════════════════════════════════════════════════════════════
+
+document.addEventListener('DOMContentLoaded', () => {
+  const g = id => document.getElementById(id);
+
+  // hero
+  g('hero-subs').textContent      = CONFIG.stats.subscribers;
+  g('hero-vid-title').textContent = CONFIG.latestVideo.title;
+  g('hero-card').href             = CONFIG.latestVideo.url;
+
+  // stats bar
+  g('stats-row').innerHTML = [
+    { n: CONFIG.stats.subscribers, l:'Subscribers'     },
+    { n: CONFIG.stats.videos,      l:'Videos'          },
+    { n: CONFIG.stats.views,       l:'Total Views'     },
+    { n: CONFIG.stats.schedule,    l:'Upload Schedule' },
+  ].map(s=>`<div class="stat-col"><div class="stat-n">${s.n}</div><div class="stat-l">${s.l}</div></div>`).join('');
+
+  // yt thumbnail helper
+  const yt = id => id && id.trim()
+    ? `<img src="https://img.youtube.com/vi/${id.trim()}/hqdefault.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75" onerror="this.style.display='none'">`
+    : '';
+
+  // latest video
+  const lv = CONFIG.latestVideo;
+  g('lv-card').href = lv.url;
+  g('lv-cat').textContent   = lv.category;
+  g('lv-cat2').textContent  = lv.category;
+  g('lv-title').textContent = lv.title;
+  g('lv-desc').textContent  = lv.description;
+  g('lv-ago').textContent   = lv.uploadedAgo;
+  if (lv.youtubeId) {
+    g('lv-thumb').insertAdjacentHTML('afterbegin', yt(lv.youtubeId));
+    g('hero-thumb').insertAdjacentHTML('afterbegin', yt(lv.youtubeId));
+  }
+
+  // most watched
+  const mw = CONFIG.mostWatched;
+  g('mw-card').href = mw.url;
+  g('mw-cat').textContent   = mw.category;
+  g('mw-cat2').textContent  = mw.category;
+  g('mw-title').textContent = mw.title;
+  g('mw-desc').textContent  = mw.description;
+  g('mw-views').textContent = mw.views + ' views';
+  if (mw.youtubeId) g('mw-thumb').insertAdjacentHTML('afterbegin', yt(mw.youtubeId));
+
+  // recent videos
+  g('vgrid').innerHTML = CONFIG.recentVideos.map(v=>`
+    <a class="vcard" href="${v.url}" target="_blank" rel="noopener">
+      <div class="vc-thumb"><div class="vc-bg"></div>${yt(v.youtubeId)}<div class="vc-play"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="vc-body"><div class="vc-title">${v.title}</div><div class="vc-meta">${v.views} views</div></div>
+    </a>`).join('');
+
+  // articles
+  g('articles-list').innerHTML = CONFIG.articles.map(a=>`
+    <a class="article-item${a.status==='draft'?' draft':''}" href="${a.url}" ${a.status!=='draft'?'target="_blank" rel="noopener"':''}>
+      <div>
+        <div class="ai-top">
+          <span class="ai-cat">${a.category}</span>
+          <span class="ai-dot">●</span>
+          <span class="ai-date">${a.date}</span>
+          <span class="ai-dot">●</span>
+          <span class="ai-read">${a.readTime}</span>
+          ${a.status==='draft'?'<span class="draft-note">Draft</span>':''}
+        </div>
+        <div class="ai-title">${a.title}</div>
+        <div class="ai-excerpt">${a.excerpt}</div>
+      </div>
+      <div class="ai-arrow">→</div>
+    </a>`).join('');
+
+  // courses
+  g('courses-list').innerHTML = CONFIG.courses.map(c=>`
+    <div class="course-row">
+      <div>
+        <div class="cr-num">${c.num}</div>
+        <div class="cr-label">${c.label}</div>
+        <div class="cr-title">${c.title}</div>
+        <div class="cr-desc">${c.desc}</div>
+      </div>
+      <div class="cr-right">
+        <div class="cr-detail">${c.lessons} Lessons${c.students?' · '+c.students+' Students':''}</div>
+        <a href="#" class="cr-cta ${c.status==='available'?'cr-fill':'cr-line'}">
+          ${c.status==='available'?'Enroll Now →':'Join Waitlist →'}
+        </a>
+      </div>
+    </div>`).join('');
+
+  // scroll reveal
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  // nav shadow on scroll
+  window.addEventListener('scroll',()=>{
+    document.getElementById('nav').style.boxShadow = window.scrollY > 20 ? '0 1px 12px rgba(17,17,16,.08)' : '';
+  }, { passive:true });
+
+  // mobile nav
+  const btn = g('navBtn'), mob = g('navMobile');
+  btn.addEventListener('click', ()=>{
+    mob.classList.toggle('open');
+    const sp = btn.querySelectorAll('span'), op = mob.classList.contains('open');
+    sp[0].style.transform = op ? 'rotate(45deg) translate(4px,4px)' : '';
+    sp[1].style.opacity   = op ? '0' : '';
+    sp[2].style.transform = op ? 'rotate(-45deg) translate(4px,-4px)' : '';
+  });
+});
+
+window.cm = () => {
+  document.getElementById('navMobile').classList.remove('open');
+  document.getElementById('navBtn').querySelectorAll('span').forEach(s=>{ s.style.transform=''; s.style.opacity=''; });
+};
+
+window.handleSub = () => {
+  const input = document.getElementById('subInput');
+  const btn   = input.nextElementSibling;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) {
+    input.style.borderColor = 'rgba(193,58,30,.5)';
+    input.placeholder = 'Enter a valid email';
+    setTimeout(()=>{ input.style.borderColor=''; input.placeholder='your@email.com'; }, 2000);
+    return;
+  }
+  btn.textContent = '✓ You\'re in!';
+  btn.style.background = '#16a34a';
+  btn.style.color = '#fff';
+  btn.disabled = true;
+  input.value = '';
+};
+</script>
+</body>
+</html>
